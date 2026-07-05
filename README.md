@@ -65,6 +65,7 @@ claude
 Anthropic 官方后端在 thinking 块里返回**服务端加密签名**（`signature` 字段），任何中转站都无法伪造。逆向 GPT 套壳冒充 Claude 的，一验一个准。
 
 - 现成工具：[Veridrop](https://veridrop.org)（免费、开源、key 不留存）
+- 想自己跑：仓库里有一个 40 行的现成脚本 [`scripts/verify_signature.py`](./scripts/verify_signature.py)——抓中转的 thinking 块、重放回官方验签，`VALID` 就是真后端。
 - **局限**：签名只证明上游是真 Anthropic，**不证明型号**——挂着 opus 卖 haiku，签名照样有效。所以要配合第 2 招。
 
 ### 2. 自己出题、拿官方对答案（防降智、防背题）
